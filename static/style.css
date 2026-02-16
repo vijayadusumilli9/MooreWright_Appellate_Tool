@@ -1,0 +1,141 @@
+/* ============================
+   DARK SCROLLBAR STYLES
+   ============================ */
+::-webkit-scrollbar { width: 12px; height: 12px; background-color: #1e1e1e; }
+::-webkit-scrollbar-track { background-color: #1e1e1e; border-radius: 8px; }
+::-webkit-scrollbar-thumb { background-color: #555; border-radius: 20px; border: 3px solid #1e1e1e; }
+* { scrollbar-width: thin; scrollbar-color: #555 #1e1e1e; }
+
+/* ============================
+   GLOBAL RESETS & DARK THEME BASE
+   ============================ */
+html { height: 100%; }
+body { margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background-color: #121212; color: #e0e0e0; height: 100%; display: flex; flex-direction: column; overflow: hidden; }
+
+/* HEADER & LOGO */
+.main-header { background-color: #1e1e1e; padding: 15px 0; text-align: center; box-shadow: 0 2px 4px rgba(0,0,0,0.5); border-bottom: 1px solid #333333; flex: 0 0 auto; z-index: 10; }
+.logo { max-height: 100px; width: auto; }
+
+/* MAIN LAYOUT */
+.main-content { flex: 1 1 auto; display: flex; width: 100%; max-width: 1400px; margin: 0 auto; padding: 30px 20px; gap: 30px; box-sizing: border-box; overflow: hidden; height: calc(100vh - 101px); }
+.panel-shared-style { background-color: #1e1e1e; padding: 30px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.3); border: 1px solid #333333; flex: 1; display: flex; flex-direction: column; overflow-y: auto; height: 100%; box-sizing: border-box; }
+.panel-shared-style h2 { margin-top: 0; margin-bottom: 25px; font-size: 1.5rem; color: #ffffff; text-align: center; flex-shrink: 0; }
+
+/* CONTROLS STYLING */
+.input-group, .button-group { margin-bottom: 30px; flex-shrink: 0; }
+label { display: block; margin-bottom: 10px; font-weight: 600; color: #cccccc; }
+input[type="text"], input[type="file"] { width: 100%; padding: 14px; background-color: #2d2d2d; border: 1px solid #444444; border-radius: 8px; color: #ffffff; font-size: 14px; box-sizing: border-box; }
+input[type="text"]:focus { outline: none; border-color: #007bff; }
+input[type="file"] { color: #aaaaaa; }
+input[type="file"]::file-selector-button { margin-right: 15px; border: none; background-color: #007bff; padding: 8px 12px; border-radius: 6px; color: white; cursor: pointer; font-weight: 600; transition: background-color 0.2s; }
+input[type="file"]::file-selector-button:hover { background-color: #0069d9; }
+.action-btn { width: 100%; padding: 15px; border: none; border-radius: 8px; font-size: 16px; font-weight: 600; cursor: pointer; transition: background-color 0.2s ease; color: white; }
+.primary { background-color: #007bff; }
+.secondary { background-color: #28a745; }
+.primary:hover:not(:disabled) { background-color: #0069d9; }
+.secondary:hover:not(:disabled) { background-color: #218838; }
+input:disabled, button:disabled { opacity: 0.6; cursor: not-allowed; background-color: #3a3a3a !important; color: #aaaaaa !important; border: 1px solid #3a3a3a !important; pointer-events: none; }
+
+/* PANEL FILLER */
+.digital-screen, .pdf-viewer-container { flex: 1 1 auto; min-height: 200px; height: auto; margin-bottom: 30px; }
+
+/* STATUS MONITOR CONTAINER */
+.digital-screen { 
+    background-color: #000000; 
+    border: 3px solid #333333; 
+    border-radius: 8px; 
+    overflow: hidden; 
+    position: relative; 
+    box-shadow: inset 0 0 20px rgba(255,255,255,0.05); 
+    display: flex; 
+    justify-content: center; 
+    align-items: center; 
+    color: #555; 
+    text-align: center; 
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+.lights-container { display: flex; justify-content: space-around; padding: 25px 0; background-color: #262626; border-radius: 12px; border: 1px solid #333333; box-shadow: inset 0 2px 5px rgba(0,0,0,0.3); flex-shrink: 0; }
+.light-wrapper { display: flex; flex-direction: column; align-items: center; gap: 10px; color: #aaaaaa; font-size: 0.9rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
+.light { width: 32px; height: 32px; border-radius: 50%; background-color: #3a3a3a; border: 3px solid #222222; box-shadow: 0 2px 4px rgba(0,0,0,0.5); transition: all 0.3s ease; }
+.red-light.on { background-color: #ff3333; box-shadow: 0 0 20px #ff3333, inset 0 0 10px rgba(255,255,255,0.5); border-color: #cc0000; }
+.green-light.on { background-color: #33ff33; box-shadow: 0 0 20px #06e906, inset 0 0 10px rgba(255,255,255,0.5); border-color: #00cc00; }
+
+/* PREVIEW CONTAINER */
+:root {
+    --text-color: #ffffff;
+    --ready-color: #00c4ff;
+    --review-color: #007bff;
+    --processing-color: #ffaa00;
+    --complete-color: #33ff99;
+    --error-color: #ff3333;
+    --deep-bg: #000000;
+}
+
+.pdf-viewer-container { 
+    background: rgba(33, 39, 41, 0.1); 
+    border: 1px solid rgba(13, 28, 33, 0.849); 
+    backdrop-filter: blur(8px);
+    border-radius: 12px;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    position: relative; 
+    overflow: hidden; 
+    margin-bottom: 0; 
+    display: flex; 
+    justify-content: center; 
+    align-items: center; 
+}
+#pdf-preview-frame { 
+    width: 100%; 
+    height: 100%; 
+    display: none; 
+    background-color: #f0f0f0;
+    border: none; 
+    border-radius: 12px; 
+}
+#preview-placeholder-text { 
+    color: #8a9bb8; 
+    text-align: center; 
+    width: 80%; 
+    opacity: 0.7; 
+    margin-top: -20px;
+    padding: 20px;
+    font-size: 1rem;
+    font-weight: 300;
+    letter-spacing: 2px;
+}
+.pdf-viewer-container.has-file #pdf-preview-frame { display: block; }
+.pdf-viewer-container.has-file #preview-placeholder-text { display: none; }
+
+/* MODERN HUD STATUS PANEL THEME */
+@keyframes pulseGlow { 0%, 100% { opacity: 1; } 50% { opacity: 0.7; } }
+.story-container { position: relative; width: 100%; height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; background: var(--deep-bg); padding: 30px; }
+.scene-wrap { width: 100%; height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+
+.status-block { padding: 40px; border-radius: 12px; text-align: center; box-shadow: 0 4px 15px rgba(0,0,0,0.5); transition: all 0.3s ease-in-out; width: 80%; max-width: 400px; position: relative; overflow: hidden; }
+.status-label { font-size: 1rem; font-weight: 300; margin-bottom: 5px; letter-spacing: 2px; text-transform: uppercase; }
+.main-status-text { font-size: 1.8rem; font-weight: 700; line-height: 1.2; }
+
+.state-idle { background: rgba(0, 196, 255, 0.1); border: 1px solid var(--ready-color); color: var(--ready-color); animation: pulseGlow 2s infinite alternate; }
+.state-review { background: rgba(0, 123, 255, 0.1); border: 1px solid var(--review-color); color: var(--review-color); }
+.state-processing { background: rgba(255, 170, 0, 0.1); border: 1px solid var(--processing-color); color: var(--processing-color); animation: none; }
+.state-complete { background: rgba(51, 255, 153, 0.1); border: 1px solid var(--complete-color); color: var(--complete-color); animation: pulseGlow 1s infinite alternate; }
+
+.progress-bar-container { width: 100%; margin-top: 20px; height: 6px; border-radius: 3px; background: rgba(255, 255, 255, 0.1); overflow: hidden; }
+.progress-bar-fill { height: 100%; width: 0%; background: var(--processing-color); transition: width 0.3s linear; border-radius: 3px; }
+.import-arrow-icon { display: block; font-size: 3rem; margin-bottom: 10px; color: var(--ready-color); animation: pulseGlow 1s infinite alternate; }
+
+/* --- NEW MODAL STYLES (ADDED ONLY THIS) --- */
+.modal-overlay {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.85);
+    display: flex; justify-content: center; align-items: center;
+    z-index: 1000; backdrop-filter: blur(5px);
+}
+.modal-content {
+    background: #1e1e1e; padding: 40px; border-radius: 12px; border: 1px solid #444;
+    text-align: center; box-shadow: 0 10px 40px rgba(0,0,0,0.8); width: 90%; max-width: 450px;
+}
+.modal-content h3 { margin-top: 0; color: #fff; font-size: 1.5rem; margin-bottom: 10px; }
+.modal-buttons { display: flex; gap: 15px; justify-content: center; margin-bottom: 20px; margin-top: 20px;}
+.close-modal { background: none; border: none; color: #888; cursor: pointer; text-decoration: underline; font-size: 0.9rem; }
+.close-modal:hover { color: #fff; }
